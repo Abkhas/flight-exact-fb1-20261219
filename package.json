@@ -1,0 +1,12 @@
+{
+  "name": "squall-line",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SQUALL LINE — a hand-drawn canvas flight game: fly rescue flying boat Hai Au 07 through nine sorties in Ha Long Bay before Typhoon No. 9.",
+  "scripts": {
+    "start": "node serve.ts",
+    "playtest": "node tools/playtest.mjs",
+    "shots": "node tools/shoot.mjs"
+  }
+}
