@@ -1,6 +1,6 @@
 // Cover shot: full-bleed living bay, enlarged Hai Au 07, one giant priced decision plaque
 // low-centre in-world, and a real-counts strip on the bottom edge. No HUD panel stacks.
-import { COLORS, FONTS } from './config.js';
+import { COLORS, FONTS, TUNING } from './config.js';
 import { fillRound, strokeRound, text, fitText, badge } from './drawUtils.js';
 import { drawSky, drawSun, drawKarst, drawStormWall, stormFlash } from './karstWorld.js';
 import { drawSea, drawTargetRing } from './seaRenderer.js';
@@ -27,6 +27,39 @@ export function coverPanelCoverage() {
   const { titleBar, plaque, countsStrip } = COVER_LAYOUT;
   const area = titleBar.w * titleBar.h + plaque.w * plaque.h + countsStrip.w * countsStrip.h;
   return area / (1280 * 800);
+}
+
+function fmtSigned(n, suffix = '') {
+  const sign = n > 0 ? '+' : n < 0 ? '-' : '';
+  return `${sign}${Math.abs(n).toLocaleString('en-US')}${suffix}`;
+}
+
+// Real BINGO FUEL fork: fuel left, burn per option, spare after, clock swing and ring points.
+export function coverFork(state) {
+  const fuelLeft = state.overrides?.fuelKg ?? Math.round(state.fuelKg || 0);
+  const pendingRings = (state.rings || []).filter((r) => r.state === 'pending').length;
+  const ringStake = pendingRings * TUNING.ringBonus;
+  const [first, second] = BINGO_FUEL.options;
+  const firstBurn = first.effects.burnKg || 0;
+  const secondBurn = second.effects.burnKg || 0;
+  const firstSpare = fuelLeft - firstBurn;
+  const secondSpare = fuelLeft - secondBurn;
+  const firstSec = first.effects.landfallBonusSec || 0;
+  const secondSec = -(second.effects.landfallPenaltySec || 0);
+  const firstPoints = -Math.min(first.effects.dropRings || 0, pendingRings) * TUNING.ringBonus;
+  const secondPoints = pendingRings * TUNING.ringBonus;
+  const spareText = (spare) => (spare > 0 ? `${spare} SPARE` : 'DRY = LOSE');
+  const line = (opt, burn, spare, sec, points) => `${opt.label} — BURN ${burn}KG · ${spareText(spare)} · ${fmtSigned(sec, 'S')} · ${fmtSigned(points)}`;
+  return {
+    fuelLeft,
+    pendingRings,
+    ringStake,
+    header: `BINGO FUEL · ${fuelLeft} KG LEFT · ${pendingRings} RINGS = ${ringStake.toLocaleString('en-US')}`,
+    options: [
+      { key: first.key, label: first.label, burnKg: firstBurn, spareKg: firstSpare, sec: firstSec, points: firstPoints, line: line(first, firstBurn, firstSpare, firstSec, firstPoints) },
+      { key: second.key, label: second.label, burnKg: secondBurn, spareKg: secondSpare, sec: secondSec, points: secondPoints, line: line(second, secondBurn, secondSpare, secondSec, secondPoints) },
+    ],
+  };
 }
 
 function drawCoverTitle(ctx, state, sortie) {
@@ -110,8 +143,8 @@ function drawCoverPlaque(ctx, state) {
     ctx.fill();
   }
 
-  const fuelLeft = state.overrides?.fuelKg ?? Math.round(state.fuelKg || 0);
-  text(ctx, `BINGO FUEL · ${fuelLeft} KG LEFT`, x + 28, y + 44, { size: 38, font: FONTS.display, color: COLORS.amber2 });
+  const fork = coverFork(state);
+  text(ctx, fork.header, x + 28, y + 44, { size: 38, font: FONTS.display, color: COLORS.amber2 });
   badge(ctx, 'DRY = LOSE', x + w - 190, y + 14, 164, 36, {
     fill: COLORS.red,
     color: COLORS.cream2,
@@ -121,11 +154,9 @@ function drawCoverPlaque(ctx, state) {
     stroke: '#fff3d0',
   });
 
-  const [first, second] = BINGO_FUEL.options;
-  const option1 = `${first.key} ${first.label} — LOSE ${first.effects.dropRings} RINGS · +${first.effects.landfallBonusSec} S`;
-  const option2 = `${second.key} ${second.label} — ${second.effects.spareKg} KG SPARE · 0 S SAVED`;
-  drawOptionRow(ctx, x + 20, y + 60, w - 40, 56, first.key, option1, COLORS.red, 'rgba(217,72,47,0.24)');
-  drawOptionRow(ctx, x + 20, y + 124, w - 40, 56, second.key, option2, COLORS.teal2, 'rgba(20,145,155,0.24)');
+  const [first, second] = fork.options;
+  drawOptionRow(ctx, x + 20, y + 60, w - 40, 56, first.key, first.line, COLORS.red, 'rgba(217,72,47,0.24)');
+  drawOptionRow(ctx, x + 20, y + 124, w - 40, 56, second.key, second.line, COLORS.teal2, 'rgba(20,145,155,0.24)');
 }
 
 export function drawCover(ctx, t, scene) {
@@ -140,7 +171,7 @@ export function drawCover(ctx, t, scene) {
   drawSky(ctx, t, { storm, flash });
   drawSun(ctx, 560, 318, 48, 0.95);
   drawKarst(ctx, t, scroll, { storm });
-  drawStormWall(ctx, t, wallNm, { intensity: 0.95 });
+  drawStormWall(ctx, t, wallNm, { intensity: 0.95, label: false });
 
   const sea = createSeaState(sortie.swell, sortie.lane, 0.05);
   const phase = swellPhaseAt(sea, t, sortie.lane);
@@ -152,6 +183,7 @@ export function drawCover(ctx, t, scene) {
     lane: sortie.lane,
     flareLit: true,
     sunX: 560,
+    showLaneNumber: false,
   });
 
   // Living bay: junks, lighthouse, waving rescuees.
@@ -161,7 +193,7 @@ export function drawCover(ctx, t, scene) {
   drawRescuees(ctx, 215, 474, t, { count: 2, scale: 0.78 });
 
   // Target ring ahead of the boat.
-  drawTargetRing(ctx, 960, 292, { t, rx: 58, ry: 76, number: 11, ok: true, tilt: -0.03 });
+  drawTargetRing(ctx, 960, 292, { t, rx: 58, ry: 76, number: 11, ok: true, tilt: -0.03, showNumber: false });
 
   // Enlarged hero boat.
   drawFlyingBoat(ctx, 600, 366, 1.62, -10, {

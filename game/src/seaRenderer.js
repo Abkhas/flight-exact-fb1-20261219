@@ -4,7 +4,7 @@ import { clamp, fillRound, strokeRound, text, drawBar } from './drawUtils.js';
 import { HORIZON_Y } from './karstWorld.js';
 
 export function drawSea(ctx, t, opts = {}) {
-  const { scroll = 0, storm = 0.7, cockpit = false, swellPitch = 0, lane = 27, flareLit = false, sunX = 560 } = opts;
+  const { scroll = 0, storm = 0.7, cockpit = false, swellPitch = 0, lane = 27, flareLit = false, sunX = 560, showLaneNumber = true } = opts;
   const top = HORIZON_Y + 2;
   const g = ctx.createLinearGradient(0, top, 0, 800);
   g.addColorStop(0, '#1a6b77');
@@ -86,12 +86,12 @@ export function drawSea(ctx, t, opts = {}) {
   ctx.fillRect(0, top - 6, 1280, 32);
 
   // Lane / runway and lights.
-  drawSeaSwell(ctx, t, { lane, swellPitch, flareLit, cockpit });
+  drawSeaSwell(ctx, t, { lane, swellPitch, flareLit, cockpit, showLaneNumber });
   return top;
 }
 
 export function drawSeaSwell(ctx, t, opts = {}) {
-  const { lane = 27, swellPitch = 0, flareLit = false, cockpit = false } = opts;
+  const { lane = 27, swellPitch = 0, flareLit = false, cockpit = false, showLaneNumber = true } = opts;
   const cx = cockpit ? 640 : 720;
   const topY = HORIZON_Y + 6;
   const bottomY = 556;
@@ -141,8 +141,10 @@ export function drawSeaSwell(ctx, t, opts = {}) {
   }
 
   // Runway number on the water.
-  const numY = bottomY - 22;
-  text(ctx, String(lane), cx, numY, { size: 34, font: FONTS.display, color: 'rgba(255,242,210,0.88)', align: 'center', stroke: 'rgba(7,23,34,0.5)', strokeWidth: 4 });
+  if (showLaneNumber) {
+    const numY = bottomY - 22;
+    text(ctx, String(lane), cx, numY, { size: 34, font: FONTS.display, color: 'rgba(255,242,210,0.88)', align: 'center', stroke: 'rgba(7,23,34,0.5)', strokeWidth: 4 });
+  }
 
   // Lane lights down both edges, pitched with the swell.
   const lightCount = 11;
@@ -230,7 +232,7 @@ export function drawSeaSwell(ctx, t, opts = {}) {
 }
 
 export function drawTargetRing(ctx, x, y, opts = {}) {
-  const { t = 0, rx = 58, ry = 74, number = 11, ok = true, alpha = 1, tilt = 0 } = opts;
+  const { t = 0, rx = 58, ry = 74, number = 11, ok = true, alpha = 1, tilt = 0, showNumber = true } = opts;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(x, y);
@@ -268,9 +270,11 @@ export function drawTargetRing(ctx, x, y, opts = {}) {
     ctx.stroke();
   }
   // Number plate.
-  fillRound(ctx, -22, -15, 44, 30, 8, 'rgba(7,23,34,0.82)');
-  strokeRound(ctx, -22, -15, 44, 30, 8, color, 2);
-  text(ctx, String(number), 0, 8, { size: 24, font: FONTS.display, color: '#fff3d0', align: 'center' });
+  if (showNumber && number !== null && number !== undefined) {
+    fillRound(ctx, -22, -15, 44, 30, 8, 'rgba(7,23,34,0.82)');
+    strokeRound(ctx, -22, -15, 44, 30, 8, color, 2);
+    text(ctx, String(number), 0, 8, { size: 24, font: FONTS.display, color: '#fff3d0', align: 'center' });
+  }
   ctx.restore();
 }
 

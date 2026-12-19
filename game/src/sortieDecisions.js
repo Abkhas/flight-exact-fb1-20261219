@@ -2,7 +2,7 @@
 import { BINGO_FUEL, GO_AROUND, optionByKey } from './bingoDecision.js';
 import { dropNextRings } from './ringThreading.js';
 import { applyGoAround, applyContinueHardRisk } from './flightModel.js';
-import { addFuel } from './fuelPlanner.js';
+import { estimateRemainingBurn } from './fuelPlanner.js';
 
 export function openDecision(state, id, meta = {}) {
   if (state.decision && !state.decision.resolved) return state.decision;
@@ -23,17 +23,25 @@ export function resolveDecision(state, key) {
   const opt = optionByKey(d, key);
   if (!opt) return null;
   const effects = opt.effects || {};
-  const applied = { dropRings: 0, landfallBonusSec: 0, landfallPenaltySec: 0, fuelKg: 0, spareKg: 0 };
+  const applied = { dropRings: 0, landfallBonusSec: 0, landfallPenaltySec: 0, fuelKg: 0, burnKg: 0, spareKg: 0 };
   if (d.id === 'bingo') {
     if (effects.dropRings) applied.dropRings = dropNextRings(state, effects.dropRings);
     if (effects.landfallBonusSec) {
       state.landfallBonusSec = (state.landfallBonusSec || 0) + effects.landfallBonusSec;
       applied.landfallBonusSec = effects.landfallBonusSec;
     }
-    if (effects.spareKg) {
+    if (effects.landfallPenaltySec) {
+      state.landfallPenaltySec = (state.landfallPenaltySec || 0) + effects.landfallPenaltySec;
+      applied.landfallPenaltySec = effects.landfallPenaltySec;
+    }
+    if (effects.burnKg) {
       const before = state.fuelKg;
-      state.fuelKg = Math.max(state.fuelKg, effects.spareKg);
-      applied.spareKg = Math.round(state.fuelKg - before);
+      const remainingBurn = estimateRemainingBurn(state);
+      const immediate = Math.max(0, effects.burnKg - remainingBurn);
+      state.fuelKg = Math.max(0, state.fuelKg - immediate);
+      applied.fuelKg = -Math.round(immediate);
+      applied.burnKg = effects.burnKg;
+      applied.spareKg = Math.round(Math.max(0, before - effects.burnKg));
     }
   } else if (d.id === 'goAround') {
     if (effects.goAround) {

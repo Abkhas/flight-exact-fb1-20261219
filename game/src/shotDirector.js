@@ -9,7 +9,7 @@ import { recordTrace, traceLengthMatches } from './touchdownRecorder.js';
 import { createFeatLedger, FEATS } from './featLedger.js';
 import { REFIT_CATALOG } from './refitCatalog.js';
 import { createSeaState } from './seaState.js';
-import { coverCountsLine, coverPanelCoverage } from './coverShot.js';
+import { coverCountsLine, coverPanelCoverage, coverFork } from './coverShot.js';
 
 function makeGoalsFrom(list) {
   return list.map((g) => ({ ...g, progress: g.done ? g.target : 0, done: Boolean(g.done) }));
@@ -136,8 +136,8 @@ export function stageCover(seed = 9) {
       title: 'BINGO FUEL',
       subtitle: '',
       options: [
-        { key: 1, label: 'STRAIGHT IN', price: 'drops 2 rings' },
-        { key: 2, label: 'PRESS ON', price: '99kg spare' },
+        { key: 1, label: 'STRAIGHT IN', price: 'BURN 38KG' },
+        { key: 2, label: 'PRESS ON', price: 'BURN 43KG' },
       ],
     },
     refitsUsed: 3,
@@ -426,6 +426,7 @@ export function verifyShotData() {
     turnLandfall: turn.campaign.landfallSec,
     coverCounts: coverCountsLine(),
     coverPanelCoverage: coverPanelCoverage(),
+    coverFork: coverFork(cover.state),
     sea: createSeaState(SORTIES[3].swell, 24, 0),
   };
 }

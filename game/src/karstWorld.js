@@ -200,7 +200,7 @@ export function stormFlash(t, intensity = 1) {
 }
 
 export function drawStormWall(ctx, t, wallNm = 2.8, opts = {}) {
-  const { intensity = null, cockpit = false } = opts;
+  const { intensity = null, cockpit = false, label = true } = opts;
   const k = intensity ?? clamp(1.25 - wallNm / 26, 0.28, 1);
   const flash = stormFlash(t, k);
   const right = 1280;
@@ -275,7 +275,7 @@ export function drawStormWall(ctx, t, wallNm = 2.8, opts = {}) {
     ctx.fillRect(leftEdge - 80, 0, 520, baseY + 20);
   }
   // Wall label tick for the storm front.
-  if (!cockpit) {
+  if (!cockpit && label) {
     ctx.save();
     ctx.globalAlpha = 0.8;
     text(ctx, 'WALL', leftEdge + 40, baseY - 30, { size: 10, font: FONTS.mono, color: '#ffd27a', weight: 'bold' });

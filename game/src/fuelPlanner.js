@@ -28,7 +28,6 @@ export function bingoInfo(state) {
     pct,
     fuelKg: Math.round(state.fuelKg),
     rangeNm: Number(rangeNm(state.fuelKg).toFixed(1)),
-    spareKg: TUNING.bingoSpareKg,
   };
 }
 
@@ -47,4 +46,14 @@ export function setFuelPct(state, pct) {
 export function fuelFlowKgMin(state, upgrades = {}) {
   const burnFactor = Math.max(0.5, 1 + (upgrades.burnPct || 0) / 100);
   return (0.22 + 0.72 * (state.throttle / 100)) * 0.92 * burnFactor * 60;
+}
+
+// Fuel the current throttle will burn over the remaining route. BINGO FUEL prices its
+// options as total burn to touchdown, so the decision deducts only the part the flight
+// model has not already counted.
+export function estimateRemainingBurn(state) {
+  const remainingNm = Math.max(0, (state.routeTotalNm || 0) - (state.routeNm || 0));
+  const speed = Math.max(1, state.speed || 80);
+  const timeMin = (remainingNm / speed) * 60;
+  return fuelFlowKgMin(state, state.upgrades || {}) * timeMin;
 }

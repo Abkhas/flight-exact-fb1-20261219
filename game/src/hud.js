@@ -538,15 +538,23 @@ export function buildHudInfo(state, campaign, sortie) {
     id: 'bingo',
     title: 'BINGO FUEL',
     options: [
-      { key: 1, label: 'STRAIGHT IN', price: 'drops 2 rings' },
-      { key: 2, label: 'PRESS ON', price: '99kg spare' },
+      { key: 1, label: 'STRAIGHT IN', price: 'BURN 38KG' },
+      { key: 2, label: 'PRESS ON', price: 'BURN 43KG' },
     ],
   };
-  // Normalize decision options for panel.
+  // Normalize decision options for panel. BINGO FUEL spare is fuel left minus the option's burn.
+  const decisionFuel = decision.meta?.fuelKg ?? fuelKg;
   const decisionView = {
     title: decision.title || 'BINGO FUEL',
     subtitle: decision.subtitle || (decision.id === 'goAround' ? `SINKING ${Math.round(ov(state, 'sink', state.sinkFpm || 0))} FPM` : ''),
-    options: (decision.options || []).map((o) => ({ key: o.key, label: o.label, price: o.price || o.detail || '' })),
+    options: (decision.options || []).map((o) => {
+      let price = o.price || o.detail || '';
+      if (decision.id === 'bingo' && o.effects?.burnKg != null) {
+        const spare = Math.max(0, Math.round(decisionFuel) - o.effects.burnKg);
+        price = `BURN ${o.effects.burnKg}KG · ${spare} SPARE`;
+      }
+      return { key: o.key, label: o.label, price };
+    }),
   };
   const airframe = ov(state, 'airframe', state.airframe ?? 100);
   const floatL = ov(state, 'floatL', Math.round(state.floatL ?? 100));

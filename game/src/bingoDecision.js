@@ -1,7 +1,10 @@
 // Priced decisions. Every option carries an explicit price and an expected-value note.
-// Blind pressing is negative-EV: STRAIGHT IN drops two rings (-12000) but saves 30 s of storm clock;
-// PRESS ON keeps the rings and leaves 99 kg spare, but spends no clock. GO AROUND costs 25 kg + 90 s.
+// BINGO FUEL burns real fuel: STRAIGHT IN burns 38 kg, drops the next 2 rings (-12000) and
+// saves 30 s of storm clock; PRESS ON burns 43 kg, keeps the rings (+12000) and loses 30 s.
+// Spare after = fuel left - burn; dry = lose. GO AROUND costs 25 kg + 90 s.
 import { TUNING } from './config.js';
+
+const RING_BONUS = TUNING.ringBonus;
 
 export const BINGO_FUEL = {
   id: 'bingo',
@@ -11,18 +14,18 @@ export const BINGO_FUEL = {
     {
       key: 1,
       label: 'STRAIGHT IN',
-      price: 'DROPS 2 RINGS',
-      detail: 'Cuts the corner. Next 2 rings drop. +30s landfall.',
-      effects: { dropRings: 2, landfallBonusSec: 30, spareKg: 0 },
-      ev: -12000,
+      price: 'BURN 38KG',
+      detail: 'Cuts the corner. Burns 38 kg. Drops next 2 rings. +30s landfall.',
+      effects: { burnKg: 38, dropRings: 2, landfallBonusSec: 30 },
+      ev: -2 * RING_BONUS,
     },
     {
       key: 2,
       label: 'PRESS ON',
-      price: '99KG SPARE',
-      detail: 'Keeps every ring. Reserve tops to 99 kg spare. No clock saved.',
-      effects: { dropRings: 0, landfallBonusSec: 0, spareKg: TUNING.bingoSpareKg },
-      ev: 0,
+      price: 'BURN 43KG',
+      detail: 'Flies the rings. Burns 43 kg. Keeps every ring. -30s landfall.',
+      effects: { burnKg: 43, dropRings: 0, landfallPenaltySec: 30 },
+      ev: 2 * RING_BONUS,
     },
   ],
 };

@@ -4,6 +4,7 @@ fb1-transcripts/
 fb1-transcripts.tar.gz
 fb1-rename-transcripts.tar.gz
 fb1-polish-transcripts.tar.gz
+fb1-followup-transcripts.tar.gz
 out/
 *.log
 eye-check/hangar.jpg

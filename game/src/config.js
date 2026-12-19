@@ -67,8 +67,6 @@ export const TUNING = {
   fuelBonusPerKg: 100,
   goAroundFuelKg: 25,
   goAroundSec: 90,
-  bingoSaveKg: 45,
-  bingoSpareKg: 99,
   landfallWallNmPerMin: 0.6,
   recorderHz: 10,
   stormClockRate: 0.7,

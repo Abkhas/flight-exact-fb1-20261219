@@ -42,7 +42,7 @@ node serve.ts --port 9321
 - **9 sorties** — CHECK RIDE, THE NARROWS, STORM WARNING, MEDEVAC AT CUA VAN, LOST JUNK, SUPPLY RUN, LIGHTHOUSE KEEPER, HEAVEN'S GATE, LAST LIGHT.
 - **18 stages**, **3 storm fronts** (OUTER BAND, GUST FRONT, NINTH BELL), **18 refits**, **20 feats** — all counted from data arrays.
 - Thread rings on speed for **+6000**. Clean turns and on-speed holds extend the discipline ladder: **STEADY x1 → SMOOTH x2 → IN THE GROOVE x4 → ON RAILS x8**. Sloppy turns break it.
-- Priced decisions: **BINGO FUEL** — 1 STRAIGHT IN drops 2 rings and saves 30 s; 2 PRESS ON keeps rings and leaves 99 kg spare. **GO AROUND?** — 1 GO AROUND costs 25 kg + 90 s; 2 CONTINUE accepts 35% more hard-sink damage.
+- Priced decisions: **BINGO FUEL** — 1 STRAIGHT IN burns 38 kg, drops 2 rings (−12,000) and saves 30 s; 2 PRESS ON burns 43 kg, keeps the rings (+12,000) and loses 30 s. Spare = fuel left − burn; dry = lose. **GO AROUND?** — 1 GO AROUND costs 25 kg + 90 s; 2 CONTINUE accepts 35% more hard-sink damage.
 - **TURNAROUND — pick 1 of 3**: REFUEL (25→95%, +633 kg, climb −192 fpm, −9 min), REPAIR (float 42→87%, −11 min), REFIT (LEAN MIXTURE burn −8%, −5 min, saves 44% vs refuel).
 - **LEAP C — LANDING MASTERY**: every touchdown is graded by sink, speed, offset, crab, float symmetry and swell phase. 640 fpm costs 17 gear and 29 hull (100→83, 100→71); a 176 fpm greaser costs 0. Bounce and porpoise are recoverable. Every sortie records a 10 Hz trace; the EVERYONE HOME debrief draws the real recorder graph and touchdown diamond.
 

@@ -2,14 +2,14 @@
   "report": [
     {
       "name": "01-cover.jpg",
-      "bytes": 153885,
+      "bytes": 161249,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
     },
     {
       "name": "02-cockpit.jpg",
-      "bytes": 180148,
+      "bytes": 179982,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
@@ -23,7 +23,7 @@
     },
     {
       "name": "04-debrief.jpg",
-      "bytes": 135180,
+      "bytes": 135120,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
