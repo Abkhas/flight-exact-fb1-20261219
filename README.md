@@ -62,7 +62,7 @@ Eye-check contact sheets at 768 / 384 / 192 px are in `eye-check/`.
 
 `game/src/` holds 49 one-job modules: flight model, throttle discipline, turn coordinator, stall/buffet, speed gates, ring threading, discipline ladder, fuel planner, bingo decision, damage model, float/hull, engine health, storm fronts, gust cells, downdraught columns, sea state, landing grader, touchdown recorder, crash investigator, mission goals, sortie board, sortie decisions, turnaround economy, refit catalog, mechanic crew, feat ledger, score ledger, radio script, chart plotter, instrument panel, dial renderer, chase camera, cockpit view, karst world, sea renderer, rain/spray, rescue cast, save slots, seeded random, sound engine, input map, shot director, plus the HUD, HUD screens, renderer, drawing helpers, campaign data and boot.
 
-`main.ts` and `vendor/makefun-game.ts` are the kit's unchanged hand-in program and dossier library. `main.ts` copies `game/` and `screenshots/` to `/output` and writes `dossier.json`.
+`vendor/makefun-game.ts` is the kit's unchanged dossier library. `main.ts` is the kit's hand-in program with SQUALL LINE entry identity and a dossier-size log; it copies `game/` and `screenshots/` to `/output` and writes `dossier.json`.
 
 ## Checks
 
