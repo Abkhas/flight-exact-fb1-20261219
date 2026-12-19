@@ -11,6 +11,7 @@ import { drawFlightHud, buildHudInfo, ov } from './hud.js';
 import { drawInstrumentPanel } from './instrumentPanel.js';
 import { drawChartOverlay } from './chartPlotter.js';
 import { drawHangar, drawTurnaround, drawDebrief, drawPauseOverlay, drawFailOverlay, drawCampaignFailOverlay } from './screens.js';
+import { drawCover } from './coverShot.js';
 import { createSeaState, swellPhaseAt } from './seaState.js';
 import { frontForSortie } from './sorties.js';
 
@@ -132,6 +133,10 @@ export function createRenderer(canvas) {
   }
 
   function drawFlight(ctx, scene, t) {
+    if (scene.cover) {
+      drawCover(ctx, t, scene);
+      return;
+    }
     const { state, campaign, sortie, ui } = scene;
     const info = buildHudInfo(state, campaign, sortie);
     if (state.view === 'cockpit') drawWorldCockpit(state, sortie, t, info);

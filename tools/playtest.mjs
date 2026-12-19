@@ -291,6 +291,8 @@ function simulateSortie(campaign, opts = {}) {
   check('cover sortie 9 stage 3 goals 3/6', cover.state.overrides.stage.number === 3 && cover.state.goals.filter((g) => g.done).length === 3 && cover.state.goals.length === 6);
   check('cover speed 93 altitude 311 heading 277', cover.state.overrides.speed === 93 && cover.state.overrides.altitude === 311 && cover.state.overrides.heading === 277);
   check('cover fuel 12% 44kg range 8.6', cover.state.overrides.fuelPct === 12 && cover.state.overrides.fuelKg === 44 && cover.state.overrides.rangeNm === 8.6);
+  check('cover counts strip uses real counts', v.coverCounts === '9 SORTIES · 18 STAGES · 3 FRONTS · 18 REFITS · 20 FEATS', v.coverCounts);
+  check('cover panels cover 35% or less', v.coverPanelCoverage <= 0.35, `${(v.coverPanelCoverage * 100).toFixed(1)}%`);
   const cockpit = stageShot('cockpit', 9);
   check('cockpit sortie 4 landfall 57:17 score 068050', cockpit.sortie.id === 4 && cockpit.state.overrides.landfallSec === 3437 && cockpit.state.overrides.score === 68050);
   check('cockpit speed 74 alt 141 heading 242 throttle 41', cockpit.state.overrides.speed === 74 && cockpit.state.overrides.altitude === 141 && cockpit.state.overrides.heading === 242 && cockpit.state.throttle === 41);

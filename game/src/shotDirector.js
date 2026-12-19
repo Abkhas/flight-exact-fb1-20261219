@@ -9,6 +9,7 @@ import { recordTrace, traceLengthMatches } from './touchdownRecorder.js';
 import { createFeatLedger, FEATS } from './featLedger.js';
 import { REFIT_CATALOG } from './refitCatalog.js';
 import { createSeaState } from './seaState.js';
+import { coverCountsLine, coverPanelCoverage } from './coverShot.js';
 
 function makeGoalsFrom(list) {
   return list.map((g) => ({ ...g, progress: g.done ? g.target : 0, done: Boolean(g.done) }));
@@ -150,7 +151,7 @@ export function stageCover(seed = 9) {
     centerAlert: null,
     checklist: null,
   };
-  return { screen: 'flight', state, campaign: null, sortie, ui: {}, seed };
+  return { screen: 'flight', state, campaign: null, sortie, ui: {}, seed, cover: true };
 }
 
 export function stageCockpit(seed = 9) {
@@ -423,6 +424,8 @@ export function verifyShotData() {
     refits: REFIT_CATALOG.length,
     feats: FEATS.length,
     turnLandfall: turn.campaign.landfallSec,
+    coverCounts: coverCountsLine(),
+    coverPanelCoverage: coverPanelCoverage(),
     sea: createSeaState(SORTIES[3].swell, 24, 0),
   };
 }
