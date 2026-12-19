@@ -143,7 +143,7 @@ export function drawChartOverlay(ctx, state, sortie, t) {
   ctx.quadraticCurveTo(wallX - 10, cy + ch * 0.5, wallX + 30, cy + ch - 10);
   ctx.stroke();
   ctx.setLineDash([]);
-  text(ctx, 'SQUALL WALL', wallX + 70, cy + 26, { size: 12, font: FONTS.mono, color: COLORS.cream2, weight: 'bold', stroke: 'rgba(7,23,34,0.8)', strokeWidth: 3 });
+  text(ctx, 'STORM WALL', wallX + 70, cy + 26, { size: 12, font: FONTS.mono, color: COLORS.cream2, weight: 'bold', stroke: 'rgba(7,23,34,0.8)', strokeWidth: 3 });
   // Legend.
   const ly = y + h - 92;
   const counts = ringCounts(state);

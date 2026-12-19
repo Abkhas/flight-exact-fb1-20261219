@@ -1,9 +1,9 @@
 {
-  "name": "squall-line",
+  "name": "ninth-bell-airlift",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SQUALL LINE — a hand-drawn canvas flight game: fly rescue flying boat Hai Au 07 through nine sorties in Ha Long Bay before Typhoon No. 9.",
+  "description": "NINTH BELL AIRLIFT: 9 sorties, 18 stages, 3 storm fronts, 18 refits, 20 feats - fly a rescue flying boat through Ha Long Bay before Typhoon No. 9, greasing sea-lane landings in a rising swell",
   "scripts": {
     "start": "node serve.ts",
     "playtest": "node tools/playtest.mjs",

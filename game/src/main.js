@@ -106,7 +106,7 @@ function enterHangar() {
   flight = null;
   failCrash = null;
   ui = { hovered: null, selected: null };
-  announce(`Hangar. Squall Line. Seed ${seed}. Press Enter to start sortie 1.`);
+  announce(`Hangar. Ninth Bell Airlift. Seed ${seed}. Press Enter to start sortie 1.`);
 }
 
 function beginSortie() {
@@ -698,7 +698,7 @@ function runGame() {
 }
 
 // Debug/automation surface (read-only plus a few test helpers). Not used by normal play.
-window.__squall = {
+window.__airlift = {
   get mode() { return mode; },
   get seed() { return seed; },
   get best() { return best; },

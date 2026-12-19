@@ -1,4 +1,4 @@
-// Global tuning, palette and layout for SQUALL LINE. Logical playfield is 1280x800 (16:10).
+// Global tuning, palette and layout for NINTH BELL AIRLIFT. Logical playfield is 1280x800 (16:10).
 export const VIEW = { width: 1280, height: 800 };
 export const STEP = 1 / 60;
 export const TOPBAR_H = 50;

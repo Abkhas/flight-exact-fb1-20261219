@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { launchChrome } from './cdp.mjs';
 
-const BASE = process.env.SQUALL_URL || 'http://127.0.0.1:9321';
+const BASE = process.env.AIRLIFT_URL || 'http://127.0.0.1:9321';
 const SHOTS = [
   { name: '01-cover.jpg', query: '?shot=cover&seed=9' },
   { name: '02-cockpit.jpg', query: '?shot=cockpit&seed=9' },
@@ -45,7 +45,7 @@ try {
       .h{height:${header}px;line-height:${header}px;text-align:center;font-size:${Math.max(8, Math.round(width/48))}px;font-weight:bold;letter-spacing:1px}
       .grid{display:grid;grid-template-columns:${cellW}px ${cellW}px;grid-template-rows:${cellH}px ${cellH}px;gap:0}
       img{width:${cellW}px;height:${cellH}px;display:block}
-    </style></head><body><div class="h">SQUALL LINE · EYE CHECK ${width}PX · 4 SHOTS</div><div class="grid">${imgs.map((src) => `<img src="${src}">`).join('')}</div></body></html>`;
+    </style></head><body><div class="h">NINTH BELL AIRLIFT · EYE CHECK ${width}PX${width >= 256 ? ' · 4 SHOTS' : ''}</div><div class="grid">${imgs.map((src) => `<img src="${src}">`).join('')}</div></body></html>`;
     const url = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
     await chrome.setViewport(width, height, 1);
     await chrome.navigate(url);

@@ -1,12 +1,12 @@
-# SQUALL LINE
+# NINTH BELL AIRLIFT
 
 [![Make the best flight game](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/c/best-flight-game-20261219-1200)
 [![Rank](https://make.fun/badge/best-flight-game-20261219-1200/Abkhas/flight-exact-fb1-20261219/rank.svg)](https://make.fun/c/best-flight-game-20261219-1200)
 [![Reward](https://make.fun/badge/best-flight-game-20261219-1200/Abkhas/flight-exact-fb1-20261219/reward.svg)](https://make.fun/c/best-flight-game-20261219-1200)
 
-**SQUALL LINE: 9 sorties, 18 stages, 3 storm fronts, 18 refits, 20 feats — fly a rescue flying boat through Ha Long Bay before Typhoon No. 9, greasing sea-lane landings in a rising swell.**
+**NINTH BELL AIRLIFT: 9 sorties, 18 stages, 3 storm fronts, 18 refits, 20 feats - fly a rescue flying boat through Ha Long Bay before Typhoon No. 9, greasing sea-lane landings in a rising swell**
 
-A complete hand-drawn canvas flight game. You are Linh, pilot of the cream-and-red rescue flying boat **Hai Au 07**. Fly nine rescue sorties over Ha Long Bay's karst towers, sea lanes, junks and lighthouse before the squall wall closes the bay.
+A complete hand-drawn canvas flight game. You are Linh, pilot of the cream-and-red rescue flying boat **Hai Au 07**. Fly nine rescue sorties over Ha Long Bay's karst towers, sea lanes, junks and lighthouse before the storm wall closes the bay.
 
 ## Play
 
@@ -40,7 +40,7 @@ node serve.ts --port 9321
 ## The loop
 
 - **9 sorties** — CHECK RIDE, THE NARROWS, STORM WARNING, MEDEVAC AT CUA VAN, LOST JUNK, SUPPLY RUN, LIGHTHOUSE KEEPER, HEAVEN'S GATE, LAST LIGHT.
-- **18 stages**, **3 storm fronts** (OUTER BAND, GUST FRONT, SQUALL LINE), **18 refits**, **20 feats** — all counted from data arrays.
+- **18 stages**, **3 storm fronts** (OUTER BAND, GUST FRONT, NINTH BELL), **18 refits**, **20 feats** — all counted from data arrays.
 - Thread rings on speed for **+6000**. Clean turns and on-speed holds extend the discipline ladder: **STEADY x1 → SMOOTH x2 → IN THE GROOVE x4 → ON RAILS x8**. Sloppy turns break it.
 - Priced decisions: **BINGO FUEL** — 1 STRAIGHT IN drops 2 rings and saves 30 s; 2 PRESS ON keeps rings and leaves 99 kg spare. **GO AROUND?** — 1 GO AROUND costs 25 kg + 90 s; 2 CONTINUE accepts 35% more hard-sink damage.
 - **TURNAROUND — pick 1 of 3**: REFUEL (25→95%, +633 kg, climb −192 fpm, −9 min), REPAIR (float 42→87%, −11 min), REFIT (LEAN MIXTURE burn −8%, −5 min, saves 44% vs refuel).
@@ -62,7 +62,7 @@ Eye-check contact sheets at 768 / 384 / 192 px are in `eye-check/`.
 
 `game/src/` holds 49 one-job modules: flight model, throttle discipline, turn coordinator, stall/buffet, speed gates, ring threading, discipline ladder, fuel planner, bingo decision, damage model, float/hull, engine health, storm fronts, gust cells, downdraught columns, sea state, landing grader, touchdown recorder, crash investigator, mission goals, sortie board, sortie decisions, turnaround economy, refit catalog, mechanic crew, feat ledger, score ledger, radio script, chart plotter, instrument panel, dial renderer, chase camera, cockpit view, karst world, sea renderer, rain/spray, rescue cast, save slots, seeded random, sound engine, input map, shot director, plus the HUD, HUD screens, renderer, drawing helpers, campaign data and boot.
 
-`vendor/makefun-game.ts` is the kit's unchanged dossier library. `main.ts` is the kit's hand-in program with SQUALL LINE entry identity and a dossier-size log; it copies `game/` and `screenshots/` to `/output` and writes `dossier.json`.
+`vendor/makefun-game.ts` is the kit's unchanged dossier library. `main.ts` is the kit's hand-in program with NINTH BELL AIRLIFT entry identity and a dossier-size log; it copies `game/` and `screenshots/` to `/output` and writes `dossier.json`.
 
 ## Checks
 

@@ -24,7 +24,7 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 export async function launchChrome(opts = {}) {
   const port = opts.port || 9333;
-  const userDir = opts.userDataDir || mkdtempSync(join(tmpdir(), 'squall-cdp-'));
+  const userDir = opts.userDataDir || mkdtempSync(join(tmpdir(), 'ninthbell-cdp-'));
   const chrome = findChrome();
   const args = [
     '--headless=new',

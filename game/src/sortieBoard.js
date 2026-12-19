@@ -114,7 +114,7 @@ export function evaluateFeats(campaign, state, result) {
   if (landed && result && result.speedKt < 60) add('feather');
   if ((state.ringThreaded || 0) >= 10) add('lane_keeper');
   if (landed && result && result.damage && result.damage.total === 0) add('no_sweat');
-  if (landed && sortie.front === 'SQUALL LINE') add('squall_runner');
+  if (landed && sortie.front === 'NINTH BELL') add('bell_runner');
   if (landed && state.sortieId === 7) add('lighthouse');
   if (landed && state.sortieId === 4) add('medevac');
   if (landed && state.sortieId === 9) add('last_light');

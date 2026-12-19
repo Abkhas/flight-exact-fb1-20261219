@@ -56,9 +56,9 @@ export function buildCrash(input = {}) {
     'WATER LOOP': `Crab ${crab}° at touchdown. The port float digs, the hull slews, spray buries the windscreen.`,
     'FLOAT DIG': `Float dig at ${speed} kt. Asymmetric floats ${floatL}/${floatR}. The wing tip kisses the swell.`,
     'STALL': `Airframe stalled at ${speed} kt. Buffet, wing drop, no authority left to flare.`,
-    'AIRFRAME': 'Airframe at 0%. Hai Au 07 breaks up in the squall.',
+    'AIRFRAME': 'Airframe at 0%. Hai Au 07 breaks up in the storm.',
     'DRY TANK': 'Dry tanks. Both engines quit before the lane.',
-    'WALL': 'The squall wall catches Hai Au 07 before landfall.',
+    'WALL': 'The storm wall catches Hai Au 07 before landfall.',
     'HARD SINK': `Sink ${input.sinkFpm || 0} fpm. The hull breaches on impact.`,
   };
   return {

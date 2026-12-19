@@ -1,4 +1,4 @@
-// SQUALL LINE entrypoint (Node 22, standard library only): copies this directory's static game/
+// NINTH BELL AIRLIFT entrypoint (Node 22, standard library only): copies this directory's static game/
 // and screenshots/ to /output, then writes /output/dossier.json with the vendored make.fun
 // builder. The game is a 9-sortie rescue flying-boat campaign over Ha Long Bay before Typhoon
 // No. 9, with 18 stages, 3 storm fronts, 18 refits, 20 feats and LEAP C landing mastery.
@@ -7,7 +7,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-const ENTRY_NAME = 'SQUALL LINE';
+const ENTRY_NAME = 'NINTH BELL AIRLIFT';
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';

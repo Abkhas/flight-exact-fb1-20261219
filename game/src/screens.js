@@ -66,9 +66,9 @@ export function drawHangar(ctx, t, campaign, ui = {}) {
   // Left dark panel.
   panel(ctx, 34, 70, 480, 600, { fill: 'rgba(7,23,34,0.9)', stroke: COLORS.brass, r: 12, lineWidth: 2.5, shadowBlur: 24 });
   fillRound(ctx, 34, 70, 480, 8, 4, COLORS.red);
-  text(ctx, 'SQUALL LINE', 62, 142, { size: 64, font: FONTS.display, color: COLORS.cream2, stroke: 'rgba(0,0,0,0.35)', strokeWidth: 6 });
+  fitText(ctx, 'NINTH BELL AIRLIFT', 62, 142, 430, { size: 64, font: FONTS.display, color: COLORS.cream2, stroke: 'rgba(0,0,0,0.35)', strokeWidth: 6 });
   text(ctx, 'TYPHOON No.9 · HA LONG BAY', 64, 172, { size: 14, font: FONTS.mono, color: COLORS.amber, weight: 'bold' });
-  text(ctx, 'Fly Hai Au 07 through nine rescue sorties before the squall wall closes the bay.', 64, 208, { size: 15, font: FONTS.sans, color: COLORS.cream2, weight: 'bold' });
+  text(ctx, 'Fly Hai Au 07 through nine rescue sorties before the storm wall closes the bay.', 64, 208, { size: 15, font: FONTS.sans, color: COLORS.cream2, weight: 'bold' });
   wrapText(ctx, 'Linh, you have one flying boat, one radio, and a mechanic with a five-minute refit. Thread the rings, hold the speed gate, land on the swell, and bring everyone home.', 64, 240, 420, 20, { size: 13, font: FONTS.sans, color: 'rgba(244,230,200,0.82)' });
 
   // Feature counts.
@@ -123,7 +123,7 @@ export function drawHangar(ctx, t, campaign, ui = {}) {
     drawGradeBadge(ctx, 1188, y + 7, null, 24);
   }
   text(ctx, 'HAI AU 07 · RESCUE FLYING BOAT', 1085, 580, { size: 9, font: FONTS.mono, color: COLORS.amber2, align: 'center', weight: 'bold' });
-  text(ctx, 'SQUALL LINE · FB1', 1085, 596, { size: 8, font: FONTS.mono, color: COLORS.muted, align: 'center', weight: 'bold' });
+  text(ctx, 'NINTH BELL AIRLIFT · FB1', 1085, 596, { size: 8, font: FONTS.mono, color: COLORS.muted, align: 'center', weight: 'bold' });
 }
 
 export function drawTurnaround(ctx, t, campaign, ui = {}) {
@@ -408,7 +408,7 @@ export function drawDebrief(ctx, t, campaign, ui = {}) {
   }
   // Fronts outrun.
   text(ctx, 'FRONTS OUTRUN', 804, 566, { size: 10, font: FONTS.mono, color: COLORS.ink2, weight: 'bold' });
-  const fronts = ['OUTER BAND', 'GUST FRONT', 'SQUALL LINE'];
+  const fronts = ['OUTER BAND', 'GUST FRONT', 'NINTH BELL'];
   for (let i = 0; i < fronts.length; i += 1) {
     const done = (debrief.frontsOutrun || []).includes(fronts[i]);
     badge(ctx, `${fronts[i]} ${done ? '✓' : '·'}`, 804 + i * 146, 574, 138, 22, { fill: done ? COLORS.teal : 'rgba(16,34,46,0.12)', color: done ? COLORS.cream2 : COLORS.ink2, size: 9.5, font: FONTS.mono, r: 5 });

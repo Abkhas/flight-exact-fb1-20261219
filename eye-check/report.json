@@ -2,28 +2,28 @@
   "report": [
     {
       "name": "01-cover.jpg",
-      "bytes": 186020,
+      "bytes": 186466,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
     },
     {
       "name": "02-cockpit.jpg",
-      "bytes": 179649,
+      "bytes": 180282,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
     },
     {
       "name": "03-turnaround.jpg",
-      "bytes": 136895,
+      "bytes": 136855,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []
     },
     {
       "name": "04-debrief.jpg",
-      "bytes": 135156,
+      "bytes": 135119,
       "under256k": true,
       "consoleErrors": [],
       "exceptions": []

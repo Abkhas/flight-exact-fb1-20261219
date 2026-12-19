@@ -44,7 +44,7 @@ export function drawTopBar(ctx, state, info) {
   ctx.fillStyle = COLORS.red;
   ctx.fillRect(0, TOPBAR_H - 3, 1280, 3);
   drawLogo(ctx, 14, 9);
-  text(ctx, 'SQUALL LINE', 54, 25, { size: 21, font: FONTS.display, color: COLORS.cream2 });
+  fitText(ctx, 'NINTH BELL AIRLIFT', 54, 25, 152, { size: 21, font: FONTS.display, color: COLORS.cream2 });
   text(ctx, 'TYPHOON No.9 · HA LONG BAY', 54, 39, { size: 8.5, font: FONTS.mono, color: COLORS.amber2, weight: 'bold' });
 
   // Sortie block.

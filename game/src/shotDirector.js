@@ -105,7 +105,7 @@ export function stageCover(seed = 9) {
     best: 211450,
     viewLabel: 'CHASE VIEW',
     region: 'NARROWS',
-    front: { name: 'SQUALL LINE', phase: '3/3', gust: 32, wallNm: 2.8 },
+    front: { name: 'NINTH BELL', phase: '3/3', gust: 32, wallNm: 2.8 },
     ladder: { name: 'ON RAILS', mult: 8, streak: 10, tierIndex: 3, best: 10, nextName: 'ON RAILS', nextAt: 10, tiers: [], lit: 3 },
     stage: { number: 3, total: 3, name: 'FINAL APPROACH', index: 2 },
     goals: state.goals,
@@ -317,7 +317,7 @@ export function stageDebrief(seed = 9) {
   campaign.fuelLeftKg = 11;
   campaign.totalDamage = 55;
   campaign.refitsUsed = 3;
-  campaign.frontsOutrun = ['OUTER BAND', 'GUST FRONT', 'SQUALL LINE'];
+  campaign.frontsOutrun = ['OUTER BAND', 'GUST FRONT', 'NINTH BELL'];
   campaign.feats = createFeatLedger();
   campaign.feats.earned = ['first_light', 'thread_needle', 'clean_turner', 'on_rails', 'greaser', 'everyone_home', 'last_light'];
   campaign.feats.stormEyes = 3;

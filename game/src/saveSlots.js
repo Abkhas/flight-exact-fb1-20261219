@@ -1,7 +1,7 @@
 // Local storage only. No network. Best score, seed and a small campaign snapshot.
-const BEST_KEY = 'squallline.best';
-const SEED_KEY = 'squallline.seed';
-const SAVE_KEY = 'squallline.save';
+const BEST_KEY = 'ninthbell.best';
+const SEED_KEY = 'ninthbell.seed';
+const SAVE_KEY = 'ninthbell.save';
 
 function storage() {
   try {

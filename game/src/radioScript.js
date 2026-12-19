@@ -8,7 +8,7 @@ export function radioLine(context, state = {}) {
     case 'ringMiss':
       return `HANH: Missed the ring — ${state.reason || 'speed'}. Reset and fly the next one.`;
     case 'clean':
-      return 'HANH: Clean turn. That is the line we want.';
+      return 'HANH: Clean turn. That is the turn we want.';
     case 'sloppy':
       return 'HANH: Sloppy turn. Wings level, start again.';
     case 'bingo':

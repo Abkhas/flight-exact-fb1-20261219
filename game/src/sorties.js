@@ -3,7 +3,7 @@
 export const FRONTS = [
   { id: 'outer', name: 'OUTER BAND', tint: '#f0a63a', wall: '#34465c', lightning: 0.35 },
   { id: 'gust', name: 'GUST FRONT', tint: '#ff8a3d', wall: '#24334a', lightning: 0.65 },
-  { id: 'squall', name: 'SQUALL LINE', tint: '#f0654b', wall: '#111f33', lightning: 1.0 },
+  { id: 'bell', name: 'NINTH BELL', tint: '#f0654b', wall: '#111f33', lightning: 1.0 },
 ];
 
 export const SORTIES = [
@@ -202,7 +202,7 @@ export const SORTIES = [
     id: 8,
     name: "HEAVEN'S GATE",
     short: "HEAVEN'S GATE",
-    front: 'SQUALL LINE',
+    front: 'NINTH BELL',
     phase: '1/3',
     gust: 29,
     windDir: 325,
@@ -214,7 +214,7 @@ export const SORTIES = [
     swell: { height: 3.2, period: 9.0, dir: 310 },
     wallStart: 5.2,
     seed: 808,
-    story: "The narrow gate between the karsts. Squall line is already on the horizon.",
+    story: "The narrow gate between the karsts. The ninth bell front is already on the horizon.",
     stages: [
       { name: "HEAVEN'S GATE", ringStart: 0, ringEnd: 2, chart: 1.4 },
       { name: 'FINAL APPROACH', ringStart: 2, ringEnd: 4, chart: 0.6 },
@@ -230,7 +230,7 @@ export const SORTIES = [
     id: 9,
     name: 'LAST LIGHT',
     short: 'LAST LIGHT',
-    front: 'SQUALL LINE',
+    front: 'NINTH BELL',
     phase: '3/3',
     gust: 32,
     windDir: 310,
@@ -259,7 +259,7 @@ export const SORTIES = [
   },
 ];
 
-export const FRONT_PHASE_ORDER = ['OUTER BAND', 'GUST FRONT', 'SQUALL LINE'];
+export const FRONT_PHASE_ORDER = ['OUTER BAND', 'GUST FRONT', 'NINTH BELL'];
 
 export function sortieById(id) {
   return SORTIES.find((s) => s.id === Number(id)) || SORTIES[0];
@@ -287,5 +287,5 @@ export const STORM_EYES = [
   { id: 'eye3', name: 'HEAVEN GATE', lane: 36 },
   { id: 'eye4', name: 'THE NARROWS', lane: 18 },
   { id: 'eye5', name: 'LAST LIGHT', lane: 27 },
-  { id: 'eye6', name: 'SQUALL EYE', lane: 27 },
+  { id: 'eye6', name: 'NINTH EYE', lane: 27 },
 ];

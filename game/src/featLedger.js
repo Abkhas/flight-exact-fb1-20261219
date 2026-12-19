@@ -16,7 +16,7 @@ export const FEATS = [
   { id: 'feather', name: 'FEATHER', icon: '⌄', desc: 'Land under 60kt' },
   { id: 'lane_keeper', name: 'LANE KEEPER', icon: '⋮', desc: 'Hit 10 rings in one sortie' },
   { id: 'no_sweat', name: 'NO SWEAT', icon: '✓', desc: 'Land with zero damage' },
-  { id: 'squall_runner', name: 'SQUALL RUNNER', icon: '⚡', desc: 'Pass the squall line' },
+  { id: 'bell_runner', name: 'NINTH BELL RUNNER', icon: '⚡', desc: 'Pass the ninth bell front' },
   { id: 'lighthouse', name: 'LIGHTHOUSE', icon: '♜', desc: 'Complete Lighthouse Keeper' },
   { id: 'medevac', name: 'MEDEVAC', icon: '✚', desc: 'Complete Medevac at Cua Van' },
   { id: 'last_light', name: 'LAST LIGHT', icon: '★', desc: 'Complete sortie 9' },
